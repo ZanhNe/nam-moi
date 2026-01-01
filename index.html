@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chúc Mừng Năm Mới - Gửi Người Yêu Thương</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:wght@400;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="background-overlay"></div>
+    <canvas id="fireworksCanvas"></canvas>
+
+    <main>
+        <!-- Section 1: Hero / Intro -->
+        <section id="hero" class="screen active">
+            <div class="content glass-panel">
+                <h1 class="glow-text">Happy New Year <span class="year">2026</span></h1>
+                <p class="subtitle">Chúc em một năm mới tràn đầy niềm vui và hạnh phúc! ❤️</p>
+                <button id="startBtn" class="premium-btn">Nhận Lì Xì Ngay 🧧</button>
+            </div>
+        </section>
+
+        <!-- Section 2: Lì Xì (Lucky Money) -->
+        <section id="lixi" class="screen hidden">
+            <h2 class="section-title">Chọn Một Bao Lì Xì Nhé!</h2>
+            <div class="envelopes-container">
+                <div class="envelope" data-index="1">
+                    <div class="envelope-flap"></div>
+                    <div class="envelope-body">
+                        <span class="symbol">福</span>
+                    </div>
+                </div>
+                <div class="envelope" data-index="2">
+                    <div class="envelope-flap"></div>
+                    <div class="envelope-body">
+                        <span class="symbol">禄</span>
+                    </div>
+                </div>
+                <div class="envelope" data-index="3">
+                    <div class="envelope-flap"></div>
+                    <div class="envelope-body">
+                        <span class="symbol">寿</span>
+                    </div>
+                </div>
+            </div>
+            <div id="wishDisplay" class="wish-popup hidden">
+                <p id="wishText"></p>
+                <button id="nextBtn" class="premium-btn">Xem Điều Bất Ngờ Tiếp Theo 🌸</button>
+            </div>
+        </section>
+
+        <!-- Section 3: Message & Gallery -->
+        <section id="wishes" class="screen hidden">
+            <div class="card glass-panel">
+                <div class="photo-frame">
+                    <img src="assets/77a43048-10d5-4221-9414-414f739770c7.jpg" alt="Người yêu của tôi" id="partnerImg">
+                </div>
+                <div class="message-content">
+                    <h2>Gửi Em Yêu,</h2>
+                    <p>
+                        Năm mới đến rồi, anh chúc em luôn xinh đẹp, rạng rỡ như những bông hoa mùa xuân.
+                        Cảm ơn em đã luôn ở bên cạnh anh. Mong rằng năm nay chúng ta sẽ có thật nhiều kỷ niệm đẹp bên
+                        nhau.
+                        Yêu em nhiều!
+                    </p>
+                    <div class="signature">Forever Yours</div>
+                </div>
+                <button id="replayBtn" class="secondary-btn">Xem Lại Pháo Hoa 🎆</button>
+            </div>
+        </section>
+    </main>
+
+    <audio id="bgMusic" loop>
+        <!-- Placeholder for music, user can add their own -->
+        <source src="assets/song.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="controls">
+        <button id="musicToggle" class="icon-btn">🎵</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

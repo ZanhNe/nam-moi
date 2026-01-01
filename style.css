@@ -1,0 +1,282 @@
+:root {
+    --primary-red: #D2042D;
+    --dark-red: #800020;
+    --gold: #FFD700;
+    --gold-glow: #F4C430;
+    --text-light: #FFF8E7;
+    --glass-bg: rgba(255, 255, 255, 0.1);
+    --glass-border: rgba(255, 215, 0, 0.3);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Playfair Display', serif;
+    background-color: var(--dark-red);
+    background-image: url('assets/bg.png');
+    /* User generated background */
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: var(--text-light);
+    overflow: hidden;
+    height: 100vh;
+}
+
+.background-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, transparent 0%, rgba(0, 0, 0, 0.6) 100%);
+    z-index: -1;
+}
+
+canvas#fireworksCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+main {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.screen {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1s ease, transform 1s ease;
+    transform: translateY(20px);
+}
+
+.screen.active {
+    opacity: 1;
+    pointer-events: all;
+    transform: translateY(0);
+}
+
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    padding: 3rem;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.2);
+    max-width: 90%;
+    width: 600px;
+    animation: float 6s ease-in-out infinite;
+}
+
+h1.glow-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: 4rem;
+    color: var(--gold);
+    text-shadow: 0 0 10px var(--gold-glow), 0 0 20px var(--primary-red);
+    margin-bottom: 1rem;
+}
+
+.year {
+    font-size: 5rem;
+    display: block;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    line-height: 1.6;
+}
+
+.premium-btn {
+    background: linear-gradient(45deg, var(--primary-red), var(--dark-red));
+    border: 2px solid var(--gold);
+    color: var(--gold);
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    font-family: 'Playfair Display', serif;
+    cursor: pointer;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+}
+
+.premium-btn:hover {
+    background: var(--gold);
+    color: var(--dark-red);
+    box-shadow: 0 0 25px var(--gold-glow);
+    transform: scale(1.05);
+}
+
+/* Lì Xì Section */
+.envelopes-container {
+    display: flex;
+    gap: 20px;
+    perspective: 1000px;
+    margin-bottom: 2rem;
+}
+
+.envelope {
+    width: 150px;
+    /* Slightly wider to show detail */
+    height: 220px;
+    background-image: url('assets/envelope.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-color: transparent;
+    /* Remove gradient */
+    border: none;
+    /* Remove border as image has it */
+    border-radius: 10px;
+    position: relative;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+    transition: transform 0.5s;
+    overflow: hidden;
+}
+
+.envelope:hover {
+    transform: translateY(-10px) rotateX(10deg);
+}
+
+.envelope.opened {
+    transform: scale(1.1);
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.symbol {
+    font-size: 3rem;
+    color: #ffcc00;
+    font-weight: bold;
+    border: 2px solid #ffcc00;
+    padding: 10px;
+    border-radius: 50%;
+}
+
+.wish-popup {
+    background: rgba(0, 0, 0, 0.8);
+    padding: 2rem;
+    border-radius: 15px;
+    border: 2px solid var(--gold);
+    color: var(--gold);
+    max-width: 80%;
+    animation: popIn 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+}
+
+/* Wishes Section */
+.photo-frame {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    border: 4px solid var(--gold);
+    margin: 0 auto 1.5rem;
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+}
+
+.photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.message-content h2 {
+    color: var(--gold);
+    margin-bottom: 1rem;
+}
+
+.controls {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    z-index: 100;
+}
+
+.icon-btn {
+    background: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: 1px solid white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2rem;
+}
+
+.hidden {
+    display: none;
+    /* Changed from just opacity 0 to display none for flow control in JS */
+}
+
+/* Animations */
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+@keyframes popIn {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@media (max-width: 768px) {
+    h1.glow-text {
+        font-size: 2.5rem;
+    }
+
+    .year {
+        font-size: 3rem;
+    }
+
+    .glass-panel {
+        padding: 1.5rem;
+        width: 90%;
+    }
+
+    .envelopes-container {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
